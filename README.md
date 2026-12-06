@@ -7,13 +7,14 @@ Open the tool's web link, choose the filled-in workbook, click **Allocate**, dow
 
 ## Files
 - `index.html` - the web page (Python runs in the browser via Pyodide).
+- `wheels/` - two small library files (openpyxl, et_xmlfile) the page needs. Upload this folder too.
 - `allocate.py` - the allocation logic. Also works from the command line: `python allocate.py input.xlsx output.xlsx`.
 - `sample_input.xlsx` - synthetic demo data only.
 - `test_allocate.py`, `reference_allocation.json` - tests; the reference is the result calculated by the Excel formulas. Run `pip install openpyxl pytest` then `pytest`.
 
 ## Put it online free with GitHub Pages
 1. Create a GitHub account and a new **public** repository (e.g. `dissertation-allocator`).
-2. Upload `index.html`, `allocate.py`, `README.md` and `sample_input.xlsx` (Add file > Upload files).
+2. Upload `index.html`, `allocate.py`, `README.md`, `sample_input.xlsx` and the `wheels` folder (Add file > Upload files; drag the folder in as well).
 3. Settings > Pages > Source: **Deploy from a branch**, branch `main`, folder `/ (root)`, Save.
 4. After a minute your link appears: `https://<your-username>.github.io/dissertation-allocator/`.
 5. Open it, test with `sample_input.xlsx`, and compare with the Excel workbook result.
