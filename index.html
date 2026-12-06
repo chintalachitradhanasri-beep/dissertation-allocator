@@ -31,7 +31,10 @@ ol{padding-left:20px}
 const $=id=>document.getElementById(id);let py,blobUrl;
 async function init(){
  try{
-  py=await loadPyodide();await py.loadPackage("openpyxl");
+  py=await loadPyodide();
+  for(const w of ["et_xmlfile-2.0.0-py3-none-any.whl","openpyxl-3.1.5-py2.py3-none-any.whl"]){
+   const r=await fetch("wheels/"+w);if(!r.ok)throw new Error("missing file wheels/"+w);
+   py.unpackArchive(new Uint8Array(await r.arrayBuffer()),"wheel");}
   py.FS.writeFile("allocate.py",await (await fetch("allocate.py")).text());
   py.runPython("import allocate");
   $("go").textContent="Allocate";$("go").disabled=false;
